@@ -1,22 +1,24 @@
 .hero-grid-wrap {
-  margin-top: 12px;
+  margin-top: 20px;
 }
 
 .hero-grid-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
   margin-bottom: 12px;
 }
 
 .hero-search {
-  flex: 1 1 200px;
-  padding: 8px 12px;
+  flex: 1 1 180px;
+  min-width: 180px;
+  padding: 9px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
+  font-size: 14px;
 }
 
 .role-chips {
@@ -26,28 +28,63 @@
 }
 
 .role-chip {
-  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: none;
   color: var(--text-dim);
-  font-size: 0.85rem;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.role-chip--active.role-chip--tank { background: var(--tank); color: #fff; border-color: var(--tank); }
-.role-chip--active.role-chip--damage { background: var(--damage); color: #fff; border-color: var(--damage); }
-.role-chip--active.role-chip--support { background: var(--support); color: #fff; border-color: var(--support); }
-.role-chip--clear { color: var(--wrong); }
+.role-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.role-chip-dot--tank { background: var(--tank); }
+.role-chip-dot--damage { background: var(--damage); }
+.role-chip-dot--support { background: var(--support); }
+
+.role-chip--tank.role-chip--active { border-color: var(--tank); background: color-mix(in srgb, var(--tank) 15%, transparent); color: var(--text); }
+.role-chip--damage.role-chip--active { border-color: var(--damage); background: color-mix(in srgb, var(--damage) 15%, transparent); color: var(--text); }
+.role-chip--support.role-chip--active { border-color: var(--support); background: color-mix(in srgb, var(--support) 15%, transparent); color: var(--text); }
+
+.role-chip--clear {
+  color: var(--wrong);
+  border-color: var(--wrong);
+}
 
 .hero-grid-empty {
   color: var(--text-dim);
-  padding: 24px;
   text-align: center;
+  padding: 20px 0;
 }
+
+.hero-grid-group {
+  margin-bottom: 16px;
+}
+
+.hero-grid-group-label {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero-grid-group-label--tank { color: var(--tank); }
+.hero-grid-group-label--damage { color: var(--damage); }
+.hero-grid-group-label--support { color: var(--support); }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   gap: 8px;
 }
 
@@ -56,10 +93,10 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 8px 4px;
-  border-radius: 10px;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  border-radius: 8px;
+  padding: 8px 4px;
   color: var(--text);
   transition: transform 0.1s ease, border-color 0.15s ease;
 }
@@ -74,15 +111,16 @@
 }
 
 .hero-button img {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
   object-fit: cover;
 }
 
 .hero-button span {
-  font-size: 0.72rem;
-  line-height: 1.1;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -96,20 +134,26 @@
   background: var(--wrong-bg);
 }
 
+.hero-button--lg {
+  gap: 10px;
+  border-radius: 12px;
+  padding: 20px;
+}
+
 .hero-button--lg img {
-  width: 96px;
-  height: 96px;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
 }
 
 .hero-button--lg span {
-  font-size: 1rem;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .mc-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-  max-width: 560px;
-  margin-inline: auto;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
 }

@@ -2,24 +2,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .import-export button {
-  padding: 6px 14px;
+  padding: 8px 14px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   color: var(--text);
-  font-size: 0.85rem;
+  font-size: 12px;
 }
 
 .reset-button {
+  background: var(--wrong-bg);
+  border-color: var(--wrong);
   color: var(--wrong);
 }
 
 .import-export-message {
-  font-size: 0.85rem;
+  font-size: 12px;
   color: var(--text-dim);
 }

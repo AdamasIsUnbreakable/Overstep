@@ -53,6 +53,8 @@ export function useGame() {
   attemptsRef.current = attempts
   const settingsRef = useRef(settings)
   settingsRef.current = settings
+  const roundRef = useRef(round)
+  roundRef.current = round
   const nextHeroRef = useRef(null)
 
   const heroById = useMemo(() => new Map(ROSTER.map((h) => [h.id, h])), [])
@@ -70,6 +72,8 @@ export function useGame() {
       const hero = heroOverride ?? pickRandom(source)
       const mcOptions = modeArg === 'practice-mc' ? buildMcOptions(hero) : null
       const attemptMode = modeArg === 'grid' ? 'grid' : 'practice'
+      const distanceSetting = settingsRef.current.distanceSetting
+      const isDistant = distanceSetting === 'mixed' ? Math.random() < 0.5 : distanceSetting === 'on'
 
       setLoading(true)
       setAudioError(null)
@@ -87,11 +91,13 @@ export function useGame() {
         // choices to match the pool the hero was actually drawn from, or
         // "practice by role" would be no easier than the full grid.
         pool: source,
+        distanceSetting,
+        isDistant,
       })
 
       try {
         const result = await playClip(hero.id, assetUrl(hero.sound), {
-          distanceMode: settingsRef.current.distanceMode,
+          distanceMode: isDistant,
           volume: settingsRef.current.soundVolume,
         })
         setRound((r) =>
@@ -126,7 +132,7 @@ export function useGame() {
     try {
       await playClip(round.hero.id, assetUrl(round.hero.sound), {
         excerpt: round.excerpt,
-        distanceMode: settingsRef.current.distanceMode,
+        distanceMode: !!round.isDistant,
         volume: settingsRef.current.soundVolume,
       })
     } catch (err) {
@@ -142,35 +148,38 @@ export function useGame() {
       try {
         await playClip(hero.id, assetUrl(hero.sound), {
           excerpt: excerptOverride,
-          distanceMode: settingsRef.current.distanceMode,
+          distanceMode: !!(round && round.isDistant),
           volume: settingsRef.current.soundVolume,
         })
       } catch (err) {
         setAudioError(err.message || 'Failed to play audio.')
       }
     },
-    [heroById],
+    [heroById, round],
   )
 
   const submitGuess = useCallback((guessId) => {
-    setRound((r) => {
-      if (!r || r.revealed) return r
-      const correct = guessId === r.hero.id
-      const ms = r.startedAt ? Date.now() - r.startedAt : null
+    // Reads the current round from a ref rather than a setState updater —
+    // persistAttempt() is a side effect (localStorage write), and React
+    // StrictMode double-invokes updater functions in dev to catch exactly
+    // this kind of impurity, which would otherwise record every guess twice.
+    const r = roundRef.current
+    if (!r || r.revealed) return
+    const correct = guessId === r.hero.id
+    const ms = r.startedAt ? Date.now() - r.startedAt : null
 
-      const attempt = {
-        t: Date.now(),
-        hero: r.hero.id,
-        guess: guessId,
-        correct,
-        mode: r.attemptMode,
-        ms,
-      }
-      persistAttempt(attempt)
-      setAttempts((prev) => [...prev, attempt])
-
-      return { ...r, guess: guessId, correct, revealed: true }
-    })
+    const attempt = {
+      t: Date.now(),
+      hero: r.hero.id,
+      guess: guessId,
+      correct,
+      mode: r.attemptMode,
+      ms,
+      distanceSetting: r.distanceSetting,
+    }
+    persistAttempt(attempt)
+    setAttempts((prev) => [...prev, attempt])
+    setRound({ ...r, guess: guessId, correct, revealed: true })
   }, [])
 
   const nextRound = useCallback(() => {

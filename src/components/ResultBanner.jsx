@@ -16,10 +16,10 @@ export default function ResultBanner({ round, guessedHero, onReplayHero, onNext 
     <div className={`result-banner ${correct ? 'result-banner--correct' : 'result-banner--wrong'}`}>
       <div className="result-banner-headline">
         {correct ? (
-          <span>✅ Correct — {hero.name}</span>
+          <span>Correct — {hero.name}</span>
         ) : (
           <span>
-            ❌ That was <strong>{hero.name}</strong>, not {guessedHero ? guessedHero.name : 'your guess'}
+            Wrong — that was {hero.name}, not {guessedHero ? guessedHero.name : 'your guess'}
           </span>
         )}
       </div>
