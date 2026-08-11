@@ -1,0 +1,55 @@
+.app-shell {
+  flex: 1;
+  padding-bottom: 40px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.app-subtitle {
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.banner--warn {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+}
+
+.banner--error {
+  background: var(--wrong-bg);
+  border: 1px solid var(--wrong);
+}
+
+.app-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.app-footer p {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.app-footer a {
+  color: var(--text-dim);
+}

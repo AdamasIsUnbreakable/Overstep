@@ -1,0 +1,51 @@
+File:Icon-Ana.png
+File:Icon-Anran.png
+File:Icon-Ashe.png
+File:Icon-Baptiste.png
+File:Icon-Bastion.png
+File:Icon-Brigitte.png
+File:Icon-cassidy.png
+File:Icon-Domina.png
+File:Icon-Doomfist.png
+File:Icon-D.Va.png
+File:Icon-Echo.png
+File:Icon-Emre.png
+File:Icon-Freja.png
+File:Icon-Genji.png
+File:Icon-Hanzo.png
+File:Icon-Hazard.png
+File:Icon-Illari.png
+File:Icon-Jetpack Cat.png
+File:Icon-Junker Queen.png
+File:Icon-Junkrat.png
+File:Icon-Juno.png
+File:Icon-kiriko.png
+File:Icon-Lifeweaver.png
+File:Icon-Lúcio.png
+File:Icon-Mauga.png
+File:Icon-Mei.png
+File:Icon-Mercy.png
+File:Icon-Mizuki.png
+File:Icon-Moira.png
+File:Icon-Orisa.png
+File:Icon-Pharah.png
+File:Icon-Ramattra.png
+File:Icon-Reaper.png
+File:Icon-Reinhardt.png
+File:Icon-Roadhog.png
+File:Icon-Sierra.png
+File:Icon-Sigma.png
+File:Icon-Sojourn.png
+File:Icon-Soldier 76.png
+File:Icon-Sombra.png
+File:Icon-Symmetra.png
+File:Icon-Torbjörn.png
+File:Icon-Tracer.png
+File:Icon-Vendetta.png
+File:Icon-Venture.png
+File:Icon-Widowmaker.png
+File:Icon-Winston.png
+File:Icon-Wrecking Ball.png
+File:Icon-Wuyang.png
+File:Icon-Zarya.png
+File:Icon-Zenyatta.png

@@ -1,0 +1,25 @@
+.import-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.import-export button {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.reset-button {
+  color: var(--wrong);
+}
+
+.import-export-message {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
