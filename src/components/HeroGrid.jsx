@@ -6,9 +6,10 @@ const ROLES = ['tank', 'damage', 'support']
 const ROLE_LABELS = { tank: 'Tank', damage: 'Damage', support: 'Support' }
 
 /**
- * Full-roster grid with search + role filter chips. The filter only narrows
- * which buttons are *shown* — it never changes which hero was drawn for the
- * round, so it can't be used to cheat down the odds.
+ * Full-roster grid with search + role filter chips, grouped into Tank /
+ * Damage / Support sections. The filter only narrows which buttons are
+ * *shown* — it never changes which hero was drawn for the round, so it
+ * can't be used to cheat down the odds.
  *
  * Exposes focusSearch() via ref for the "/" keyboard shortcut.
  */
@@ -37,6 +38,15 @@ const HeroGrid = forwardRef(function HeroGrid(
     })
   }, [heroes, query, roleFilter])
 
+  const groups = useMemo(
+    () =>
+      ROLES.map((role) => ({
+        role,
+        rows: filtered.filter((h) => h.role === role),
+      })).filter((g) => g.rows.length > 0),
+    [filtered],
+  )
+
   function stateFor(hero) {
     if (!revealed) return null
     if (hero.id === correctId) return 'correct'
@@ -64,6 +74,7 @@ const HeroGrid = forwardRef(function HeroGrid(
               className={`role-chip role-chip--${role}${roleFilter === role ? ' role-chip--active' : ''}`}
               onClick={() => setRoleFilter((r) => (r === role ? null : role))}
             >
+              <span className={`role-chip-dot role-chip-dot--${role}`} />
               {ROLE_LABELS[role]}
             </button>
           ))}
@@ -82,20 +93,27 @@ const HeroGrid = forwardRef(function HeroGrid(
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {groups.length === 0 ? (
         <p className="hero-grid-empty">No heroes match "{query}".</p>
       ) : (
-        <div className="hero-grid">
-          {filtered.map((hero) => (
-            <HeroButton
-              key={hero.id}
-              hero={hero}
-              onClick={onGuess}
-              disabled={disabled}
-              state={stateFor(hero)}
-            />
-          ))}
-        </div>
+        groups.map((group) => (
+          <div className="hero-grid-group" key={group.role}>
+            <h4 className={`hero-grid-group-label hero-grid-group-label--${group.role}`}>
+              {ROLE_LABELS[group.role]}
+            </h4>
+            <div className="hero-grid">
+              {group.rows.map((hero) => (
+                <HeroButton
+                  key={hero.id}
+                  hero={hero}
+                  onClick={onGuess}
+                  disabled={disabled}
+                  state={stateFor(hero)}
+                />
+              ))}
+            </div>
+          </div>
+        ))
       )}
     </div>
   )

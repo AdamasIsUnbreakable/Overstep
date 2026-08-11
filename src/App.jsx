@@ -14,6 +14,7 @@ export default function App() {
   const gridRef = useRef(null)
   const [oggSupported, setOggSupported] = useState(true)
   const [started, setStarted] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
 
   useEffect(() => {
     setOggSupported(supportsOggVorbis())
@@ -84,39 +85,45 @@ export default function App() {
   return (
     <div className="container app-shell">
       <header className="app-header">
-        <h1>👣 Footsteps</h1>
-        <p className="app-subtitle">Listen. Guess the hero. Track if you're actually improving.</p>
+        <h1>
+          <span className="app-title-accent">Over</span>
+          <span className="app-title-white">step</span>
+        </h1>
       </header>
 
       {!oggSupported && (
-        <div className="banner banner--warn">
-          Your browser doesn't support Ogg Vorbis audio (this needs Safari 17.4+ or a recent
+        <div className="banner">
+          Your browser doesn't support Ogg Vorbis audio (needs Safari 17.4+, or a recent
           Chrome/Firefox/Edge). Footstep clips won't play here.
         </div>
       )}
-      {game.audioError && <div className="banner banner--error">{game.audioError}</div>}
+      {game.audioError && <div className="banner">{game.audioError}</div>}
 
       <ModeBar mode={mode} practiceRole={game.practiceRole} onSwitchMode={game.switchMode} />
 
-      <RoundPlayer
-        loading={game.loading}
-        ready={!!round?.excerpt}
-        distanceMode={game.settings.distanceMode}
-        onReplay={handleReplay}
-        onToggleDistance={(v) => game.updateSettings({ distanceMode: v })}
-      />
-
-      {round && (
-        <ResultBanner
-          round={round}
-          guessedHero={guessedHero}
-          onReplayHero={(heroId, excerpt) => {
-            handleFirstGesture()
-            game.playHeroClip(heroId, excerpt)
-          }}
-          onNext={handleNext}
+      <div className="round-wrap">
+        <RoundPlayer
+          loading={game.loading}
+          ready={!!round?.excerpt}
+          distanceSetting={game.settings.distanceSetting}
+          onSetDistance={(v) => game.updateSettings({ distanceSetting: v })}
+          onReplay={handleReplay}
+          isMixedRound={!!(round && round.distanceSetting === 'mixed')}
+          mixedRoundLabel={round?.isDistant ? 'distant' : 'nearby'}
         />
-      )}
+
+        {round && (
+          <ResultBanner
+            round={round}
+            guessedHero={guessedHero}
+            onReplayHero={(heroId, excerpt) => {
+              handleFirstGesture()
+              game.playHeroClip(heroId, excerpt)
+            }}
+            onNext={handleNext}
+          />
+        )}
+      </div>
 
       {round && mode === 'practice-mc' ? (
         <McOptions
@@ -142,18 +149,24 @@ export default function App() {
       <StatsPanel attempts={game.attempts} onImport={game.importAttempts} onReset={game.resetStats} />
 
       <footer className="app-footer">
-        <p>
-          Footstep audio from{' '}
-          <a href="https://github.com/Polikosaurio/herostep" target="_blank" rel="noreferrer">
-            Polikosaurio/herostep
-          </a>
-          . Hero icons from the{' '}
-          <a href="https://overwatch.fandom.com/" target="_blank" rel="noreferrer">
-            Overwatch Fandom wiki
-          </a>
-          . Unofficial fan project — Overwatch and all hero assets are property of Blizzard
-          Entertainment.
-        </p>
+        <button type="button" className="about-toggle" onClick={() => setAboutOpen((v) => !v)}>
+          About &amp; credits
+        </button>
+        {aboutOpen && (
+          <p className="about-text">
+            Footstep audio from{' '}
+            <a href="https://github.com/Polikosaurio/herostep" target="_blank" rel="noreferrer">
+              Polikosaurio/herostep
+            </a>
+            . Hero icons from the{' '}
+            <a href="https://overwatch.fandom.com/" target="_blank" rel="noreferrer">
+              Overwatch Fandom wiki
+            </a>
+            . Unofficial fan project — Overwatch and all hero assets are property of Blizzard
+            Entertainment. Keyboard: Space replay · Enter next round · / focus search · Esc clear
+            filter.
+          </p>
+        )}
       </footer>
     </div>
   )

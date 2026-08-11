@@ -15,7 +15,7 @@ const SETTINGS_KEY = 'footsteps.settings.v1'
 const MAX_ATTEMPTS = 20000
 
 const DEFAULT_SETTINGS = {
-  distanceMode: false,
+  distanceSetting: 'off', // 'off' | 'on' | 'mixed'
   soundVolume: 1,
 }
 

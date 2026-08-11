@@ -26,6 +26,19 @@ export function summary(attempts) {
   }
 }
 
+/** Accuracy filtered to scored attempts recorded under one distance setting ('off' | 'on' | 'mixed'). */
+export function summaryByDistanceSetting(attempts, distanceSetting) {
+  const scored = scoredAttempts(attempts).filter((a) => a.distanceSetting === distanceSetting)
+  const wins = scored.filter((a) => a.correct).length
+  const total = scored.length
+  return {
+    total,
+    wins,
+    losses: total - wins,
+    accuracy: total === 0 ? null : wins / total,
+  }
+}
+
 /** Current streak (from the most recent scored attempt backwards) and the best streak ever seen. */
 export function streaks(attempts) {
   const scored = scoredAttempts(attempts)
